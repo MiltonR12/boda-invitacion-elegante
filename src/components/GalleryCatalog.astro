@@ -1,0 +1,156 @@
+---
+// GalleryCatalog.astro - Showcase gallery of wedding invitation templates
+---
+
+<div class="min-h-screen pt-24 pb-16 px-4 max-w-5xl mx-auto bg-paper-texture">
+  <!-- Header Title -->
+  <div class="text-center mb-12 space-y-3">
+    <div
+      class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#B5945B]/15 border border-[#B5945B]/30 text-[#9E7B3B] text-xs font-semibold tracking-widest uppercase"
+    >
+      <span>Colección Premium de Bodas</span>
+    </div>
+    <h1
+      class="font-serif-custom text-3xl sm:text-5xl font-bold text-[#2D3B2D] tracking-wide"
+    >
+      Catálogo de Invitaciones Digitales
+    </h1>
+    <p
+      class="text-[#6E726E] text-sm sm:text-base max-w-xl mx-auto leading-relaxed"
+    >
+      Explora nuestras plantillas exclusivas e interactivas diseñadas para hacer
+      inolvidable el día de tu boda. Diseños 100% adaptables a cualquier
+      dispositivo móvil y escritorio.
+    </p>
+  </div>
+
+  <!-- Cards Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+    <!-- Card 1: Botanical Elegance (The Image replica) -->
+    <div
+      class="bg-white rounded-3xl overflow-hidden border border-[#E8E2D7] shadow-xl hover:shadow-2xl transition-all duration-300 group flex flex-col"
+    >
+      <div class="relative h-72 overflow-hidden bg-[#FAF7F2]">
+        <img
+          src="/images/wedding_couple_arch.png"
+          alt="Diseño Botánico Jaime y Clara"
+          class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-5"
+        >
+          <span
+            class="bg-[#B5945B] text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider"
+          >
+            Popular / Réplica de Imagen
+          </span>
+        </div>
+      </div>
+
+      <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="font-serif-custom text-2xl font-bold text-[#2D3B2D]">
+              Diseño Botánico - Jaime y Clara
+            </h3>
+            <span
+              class="text-xs text-[#8A9A86] bg-[#8A9A86]/10 px-2.5 py-1 rounded-md font-medium"
+              >Mobile & Desktop</span
+            >
+          </div>
+          <p class="text-xs text-[#6E726E] leading-relaxed">
+            Diseño botánico ultra-premium en tonos crema, verde profundo y oro.
+            Incluye contador regresivo en vivo, cronología, mapa interactivo,
+            dress code y tarjeta de respuesta RSVP completa.
+          </p>
+        </div>
+
+        <div
+          class="flex items-center justify-between pt-2 border-t border-[#E8E2D7]"
+        >
+          <div class="flex gap-2 text-xs text-[#9E7B3B] font-medium">
+            <span>Botánico</span> • <span>Contador</span> • <span>RSVP</span>
+          </div>
+          <button
+            data-switch-to="botanical"
+            class="gold-pill-btn px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1"
+          >
+            Ver Ejemplo <span>→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: 3D Cinematic Scroll -->
+    <div
+      class="bg-white rounded-3xl overflow-hidden border border-[#E8E2D7] shadow-xl hover:shadow-2xl transition-all duration-300 group flex flex-col"
+    >
+      <div
+        class="relative h-72 overflow-hidden bg-[#1a1a1a] flex items-center justify-center"
+      >
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-[#2D3B2D]/40 to-black/80"
+        >
+        </div>
+        <div class="relative text-center p-6 space-y-2">
+          <h4
+            class="font-serif-custom text-3xl font-bold text-white tracking-widest"
+          >
+            3D CINEMATIC
+          </h4>
+          <p class="text-xs text-amber-200/80 font-mono">
+            Secuencia de Marcos & Animación Scroll
+          </p>
+        </div>
+        <div
+          class="absolute top-4 left-4 bg-purple-600/80 text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider"
+        >
+          Interactivo 3D
+        </div>
+      </div>
+
+      <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="font-serif-custom text-2xl font-bold text-[#2D3B2D]">
+              Diseño 3D Cinematic Scroll
+            </h3>
+            <span
+              class="text-xs text-purple-700 bg-purple-50 px-2.5 py-1 rounded-md font-medium"
+              >Canvas API</span
+            >
+          </div>
+          <p class="text-xs text-[#6E726E] leading-relaxed">
+            Experiencia inmersiva con renderizado de fotogramas sincrónico en
+            Canvas 2D según la posición del scroll del usuario. Ideal para
+            lanzamientos impactantes.
+          </p>
+        </div>
+
+        <div
+          class="flex items-center justify-between pt-2 border-t border-[#E8E2D7]"
+        >
+          <div class="flex gap-2 text-xs text-[#9E7B3B] font-medium">
+            <span>Canvas 3D</span> • <span>Sync Scroll</span>
+          </div>
+          <button
+            data-switch-to="cinematic"
+            class="bg-[#2D3B2D] hover:bg-[#1E281E] text-white px-5 py-2 rounded-full text-xs font-bold font-serif-custom uppercase tracking-wider flex items-center gap-1 transition-all"
+          >
+            Ver Ejemplo <span>→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footnote -->
+  <div
+    class="mt-16 text-center text-xs text-[#8A9A86] border-t border-[#E8E2D7] pt-8"
+  >
+    <p>
+      Selecciona cualquiera de las plantillas desde el menú superior para
+      probar su funcionamiento interactivo.
+    </p>
+  </div>
+</div>

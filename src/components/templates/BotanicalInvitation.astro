@@ -1,0 +1,939 @@
+---
+// BotanicalInvitation.astro - Fully Responsive Ultra-Premium Wedding Invitation (Clean Vector Icons)
+---
+
+<div
+  class="w-full bg-[#FAF7F2] bg-paper-texture text-[#2D3B2D] selection:bg-[#B5945B]/30 pb-28 font-sans min-h-screen"
+>
+  <!-- Outer Responsive Container -->
+  <div
+    class="w-full max-w-xl md:max-w-5xl lg:max-w-6xl mx-auto px-4 sm:px-6 md:px-12 pt-16 md:pt-24 space-y-16 md:space-y-28"
+  >
+    <!-- SECTION 1: HERO (Reserva La Fecha & Arched Photo with Gradient Fade) -->
+    <div class="text-center relative pt-4">
+      <!-- Top Botanical Garland Illustration -->
+      <div class="flex justify-center items-center mb-6 md:mb-8">
+        <svg
+          class="w-36 md:w-56 h-12 md:h-16 text-[#2D3B2D]/80"
+          viewBox="0 0 120 30"
+          fill="currentColor"
+        >
+          <path
+            d="M60 15c-10-8-25-10-35-2 8 4 18 3 25-2 10-6 10-6 10-6s0 0 10 6c7 5 17 6 25 2-10-8-25-6-35 2z"
+          ></path>
+          <circle cx="60" cy="15" r="3" fill="#B5945B"></circle>
+          <circle cx="45" cy="10" r="2" fill="#8A9A86"></circle>
+          <circle cx="75" cy="10" r="2" fill="#8A9A86"></circle>
+        </svg>
+      </div>
+
+      <!-- Main Title: RESERVA La FECHA -->
+      <h1
+        class="font-serif-custom text-3xl sm:text-4xl md:text-6xl lg:text-7xl tracking-[0.22em] text-[#2D3B2D] uppercase font-bold"
+      >
+        RESERVA <span
+          class="font-script-custom text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-normal lowercase tracking-normal text-[#9E7B3B] px-1 md:px-3"
+          >La</span
+        > FECHA
+      </h1>
+
+      <!-- Subtitle: ¡Estás Invitado! with horizontal lines -->
+      <div
+        class="flex items-center justify-center gap-4 md:gap-8 my-6 md:my-10"
+      >
+        <div class="w-16 md:w-28 h-[1px] bg-[#2D3B2D]/40"></div>
+        <p
+          class="font-script-custom text-3xl sm:text-4xl md:text-6xl text-[#2D3B2D]"
+        >
+          ¡Estás Invitado!
+        </p>
+        <div class="w-16 md:w-28 h-[1px] bg-[#2D3B2D]/40"></div>
+      </div>
+
+      <!-- Hero Section Grid for Desktop -->
+      <div
+        class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center"
+      >
+        <!-- Hero Photo with Gradient Fade (Full-width background style on mobile, Arched frame on desktop) -->
+        <div class="md:col-span-6 lg:col-span-6 flex justify-center w-full">
+          <div
+            class="w-full md:max-w-md aspect-[3/4] sm:aspect-[4/5] rounded-none md:rounded-t-[240px] md:rounded-b-[240px] overflow-hidden relative shadow-none md:shadow-2xl"
+          >
+            <img
+              src="/images/wedding_couple_arch.png"
+              alt="Novios Jaime y Clara"
+              class="w-full h-full object-cover object-center photo-mask-hero"
+            />
+            <!-- Overlay gradient top fade for seamless blend -->
+            <div
+              class="absolute inset-x-0 top-0 h-32 md:h-36 bg-gradient-to-b from-[#FAF7F2] via-[#FAF7F2]/70 to-transparent pointer-events-none"
+            >
+            </div>
+            <div
+              class="absolute inset-x-0 bottom-0 h-28 md:h-28 bg-gradient-to-t from-[#FAF7F2] via-[#FAF7F2]/60 to-transparent pointer-events-none"
+            >
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Countdown Timer & Action -->
+        <div
+          class="md:col-span-6 lg:col-span-6 text-center md:text-left space-y-6 md:space-y-8"
+        >
+          <div class="space-y-3">
+            <span
+              class="inline-flex items-center gap-2 px-4 py-1.5 bg-[#B5945B]/15 text-[#9E7B3B] text-xs md:text-sm font-semibold rounded-full uppercase tracking-widest"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"
+                ><path
+                  d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"
+                ></path><circle cx="12" cy="7" r="2.5"></circle></svg
+              >
+              <span>Próximo Enlace</span>
+            </span>
+            <h2
+              class="font-serif-custom text-2xl md:text-4xl lg:text-5xl font-bold text-[#2D3B2D] leading-tight"
+            >
+              Faltan muy pocos días
+            </h2>
+            <p class="text-xs md:text-base text-[#6E726E] leading-relaxed">
+              Acompáñanos a celebrar nuestro amor el próximo 21 de Mayo de 2027
+              en Santa Barbara, California.
+            </p>
+          </div>
+
+          <!-- Countdown Digits -->
+          <div class="space-y-6 max-w-md mx-auto md:mx-0">
+            <div class="grid grid-cols-4 gap-3 text-center text-[#2D3B2D]">
+              <div class="py-2">
+                <div
+                  id="cd-days"
+                  class="font-serif-custom text-3xl sm:text-4xl md:text-6xl font-bold text-[#9E7B3B]"
+                >
+                  425
+                </div>
+                <div
+                  class="text-[9px] md:text-xs uppercase tracking-widest text-[#6E726E] font-bold mt-1"
+                >
+                  Días
+                </div>
+              </div>
+              <div class="py-2">
+                <div
+                  id="cd-hours"
+                  class="font-serif-custom text-3xl sm:text-4xl md:text-6xl font-bold text-[#9E7B3B]"
+                >
+                  13
+                </div>
+                <div
+                  class="text-[9px] md:text-xs uppercase tracking-widest text-[#6E726E] font-bold mt-1"
+                >
+                  Horas
+                </div>
+              </div>
+              <div class="py-2">
+                <div
+                  id="cd-mins"
+                  class="font-serif-custom text-3xl sm:text-4xl md:text-6xl font-bold text-[#9E7B3B]"
+                >
+                  14
+                </div>
+                <div
+                  class="text-[9px] md:text-xs uppercase tracking-widest text-[#6E726E] font-bold mt-1"
+                >
+                  Mins
+                </div>
+              </div>
+              <div class="py-2">
+                <div
+                  id="cd-secs"
+                  class="font-serif-custom text-3xl sm:text-4xl md:text-6xl font-bold text-[#9E7B3B]"
+                >
+                  38
+                </div>
+                <div
+                  class="text-[9px] md:text-xs uppercase tracking-widest text-[#6E726E] font-bold mt-1"
+                >
+                  Segs
+                </div>
+              </div>
+            </div>
+
+            <button
+              id="btn-add-calendar"
+              class="gold-pill-btn w-full md:w-auto inline-flex items-center justify-center gap-3 px-8 py-3.5 rounded-full text-xs md:text-sm font-serif-custom uppercase tracking-widest"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"
+                ><path
+                  d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"
+                ></path></svg
+              >
+              <span>Añadir al Calendario</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: CELEBRANDO LA BODA DE (Jaime y Clara + Photo with Top & Bottom Fade) -->
+    <div class="text-center relative pt-6 md:pt-10">
+      <h2
+        class="font-serif-custom text-xs sm:text-sm md:text-lg tracking-[0.3em] uppercase text-[#6E726E] font-semibold"
+      >
+        CELEBRANDO LA BODA DE
+      </h2>
+
+      <!-- Calligraphy Names -->
+      <div
+        class="font-script-custom text-6xl sm:text-7xl md:text-8xl lg:text-9xl text-[#9E7B3B] my-4 leading-tight"
+      >
+        Jaime y Clara
+      </div>
+
+      <!-- Date Badge with horizontal lines -->
+      <div class="flex items-center justify-center gap-4 md:gap-8 my-6">
+        <div class="w-16 md:w-32 h-[1px] bg-[#6E726E]/40"></div>
+        <span
+          class="font-serif-custom text-xs md:text-lg tracking-[0.25em] text-[#2D3B2D] font-bold uppercase"
+        >
+          21 DE MAYO, 2027
+        </span>
+        <div class="w-16 md:w-32 h-[1px] bg-[#6E726E]/40"></div>
+      </div>
+
+      <!-- Veil Portrait with Seamless Top AND Bottom Fades -->
+      <div class="relative max-w-sm md:max-w-lg mx-auto my-8">
+        <div class="w-full aspect-[3/4] overflow-hidden relative">
+          <img
+            src="/images/wedding_couple_veil.png"
+            alt="Jaime y Clara con velo"
+            class="w-full h-full object-cover object-center photo-mask-transition"
+          />
+          <!-- Top & Bottom Gradient Overlay for double protection -->
+          <div
+            class="absolute inset-x-0 top-0 h-32 md:h-44 bg-gradient-to-b from-[#FAF7F2] via-[#FAF7F2]/80 to-transparent pointer-events-none"
+          >
+          </div>
+          <div
+            class="absolute inset-x-0 bottom-0 h-32 md:h-44 bg-gradient-to-t from-[#FAF7F2] via-[#FAF7F2]/80 to-transparent pointer-events-none"
+          >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3 & 4 GRID FOR DESKTOP: Cronología (Left) & El Lugar (Right) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-start">
+      <!-- Cronología de la Celebración -->
+      <div class="relative text-center md:text-left">
+        <div
+          class="flex items-center justify-center md:justify-start gap-3 mb-8"
+        >
+          <h2
+            class="font-serif-custom text-lg sm:text-xl md:text-3xl tracking-[0.2em] text-[#2D3B2D] uppercase font-bold"
+          >
+            LA CRONOLOGÍA DE LA CELEBRACIÓN
+          </h2>
+          <!-- SVG Leaf Icon -->
+          <svg class="w-6 h-6 text-[#9E7B3B] fill-current" viewBox="0 0 24 24">
+            <path
+              d="M17 8C8 10 5.9 16.5 4.2 20.8c-.2.2-.5.2-.7 0-.2-.2-.2-.5 0-.7C8.2 15.4 15 8.5 21 3c.3-.3.8.2.5.5-1.5 1.5-3 3-4.5 4.5z"
+            ></path>
+          </svg>
+        </div>
+
+        <!-- Timeline Vertical Items -->
+        <div
+          class="space-y-10 relative pl-8 border-l-2 border-[#B5945B]/40 max-w-md mx-auto md:mx-0 text-left"
+        >
+          <!-- Item 1 -->
+          <div class="relative">
+            <div
+              class="absolute -left-[39px] top-1 w-4 h-4 rounded-full bg-[#B5945B] border-2 border-[#FAF7F2] shadow-sm"
+            >
+            </div>
+            <h3
+              class="font-serif-custom text-base md:text-xl font-bold tracking-wider uppercase text-[#2D3B2D]"
+            >
+              LLEGADA DE INVITADOS
+            </h3>
+            <p class="text-xs md:text-sm text-[#6E726E] mt-1">
+              Recepción y bienvenida a los invitados al jardín principal.
+            </p>
+            <span
+              class="inline-block mt-2 font-serif-custom text-xs md:text-sm font-bold text-[#9E7B3B]"
+              >5:30 pm</span
+            >
+          </div>
+
+          <!-- Item 2 -->
+          <div class="relative">
+            <div
+              class="absolute -left-[39px] top-1 w-4 h-4 rounded-full bg-[#B5945B] border-2 border-[#FAF7F2] shadow-sm"
+            >
+            </div>
+            <h3
+              class="font-serif-custom text-base md:text-xl font-bold tracking-wider uppercase text-[#2D3B2D]"
+            >
+              CEREMONIA DE LA BODA
+            </h3>
+            <p class="text-xs md:text-sm text-[#6E726E] mt-1">
+              Intercambio de votos en el altar decorado con flores.
+            </p>
+            <span
+              class="inline-block mt-2 font-serif-custom text-xs md:text-sm font-bold text-[#9E7B3B]"
+              >6:30 pm</span
+            >
+          </div>
+
+          <!-- Item 3 -->
+          <div class="relative">
+            <div
+              class="absolute -left-[39px] top-1 w-4 h-4 rounded-full bg-[#B5945B] border-2 border-[#FAF7F2] shadow-sm"
+            >
+            </div>
+            <h3
+              class="font-serif-custom text-base md:text-xl font-bold tracking-wider uppercase text-[#2D3B2D]"
+            >
+              COCTEL & APERITIVOS
+            </h3>
+            <p class="text-xs md:text-sm text-[#6E726E] mt-1">
+              Música en vivo, sesión de fotos y brindis de novios.
+            </p>
+            <span
+              class="inline-block mt-2 font-serif-custom text-xs md:text-sm font-bold text-[#9E7B3B]"
+              >7:30 pm</span
+            >
+          </div>
+
+          <!-- Item 4 -->
+          <div class="relative">
+            <div
+              class="absolute -left-[39px] top-1 w-4 h-4 rounded-full bg-[#B5945B] border-2 border-[#FAF7F2] shadow-sm"
+            >
+            </div>
+            <h3
+              class="font-serif-custom text-base md:text-xl font-bold tracking-wider uppercase text-[#2D3B2D]"
+            >
+              BANQUETE Y FIESTA
+            </h3>
+            <p class="text-xs md:text-sm text-[#6E726E] mt-1">
+              Cena gourmet, vals de novios y gran fiesta nocturna.
+            </p>
+            <span
+              class="inline-block mt-2 font-serif-custom text-xs md:text-sm font-bold text-[#9E7B3B]"
+              >9:00 pm</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- El Lugar (Golden Oak Gardens with Top & Bottom Fade) -->
+      <div class="text-center relative">
+        <h2
+          class="font-serif-custom text-xs md:text-sm tracking-[0.3em] uppercase text-[#2D3B2D] font-bold"
+        >
+          EL LUGAR
+        </h2>
+
+        <div
+          class="font-script-custom text-4xl sm:text-5xl md:text-7xl text-[#9E7B3B] my-3"
+        >
+          Golden Oak Gardens
+        </div>
+
+        <p
+          class="text-xs md:text-base text-[#6E726E] max-w-sm mx-auto leading-relaxed mb-6"
+        >
+          1294 Tallbut Gardens, Santa Barbara, CA 0101, United States
+        </p>
+
+        <!-- Venue Image with Gradient Fade -->
+        <div class="relative w-full max-w-md mx-auto my-6">
+          <div
+            class="w-full aspect-[4/3] rounded-3xl overflow-hidden relative shadow-lg"
+          >
+            <img
+              src="/images/wedding_venue_garden.png"
+              alt="Lugar de la recepción Golden Oak Gardens"
+              class="w-full h-full object-cover photo-mask-venue"
+            />
+            <div
+              class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#FAF7F2] via-[#FAF7F2]/60 to-transparent pointer-events-none"
+            >
+            </div>
+            <div
+              class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#FAF7F2] via-[#FAF7F2]/60 to-transparent pointer-events-none"
+            >
+            </div>
+          </div>
+        </div>
+
+        <a
+          href="https://maps.google.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="gold-pill-btn inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-xs md:text-sm uppercase font-serif-custom font-bold tracking-wider"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"
+            ><path
+              d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
+            ></path></svg
+          >
+          <span>Obtener Direcciones</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- SECTION 5: GUÍA DE ATUENDO (Dress Code) -->
+    <div class="text-center relative pt-4">
+      <div class="flex items-center justify-center gap-3 mb-8">
+        <h2
+          class="font-serif-custom text-lg sm:text-xl md:text-3xl tracking-[0.2em] uppercase text-[#2D3B2D] font-bold"
+        >
+          GUÍA DE ATUENDO
+        </h2>
+        <!-- SVG Leaf Icon -->
+        <svg class="w-6 h-6 text-[#9E7B3B] fill-current" viewBox="0 0 24 24">
+          <path
+            d="M17 8C8 10 5.9 16.5 4.2 20.8c-.2.2-.5.2-.7 0-.2-.2-.2-.5 0-.7C8.2 15.4 15 8.5 21 3c.3-.3.8.2.5.5-1.5 1.5-3 3-4.5 4.5z"
+          ></path>
+        </svg>
+      </div>
+
+      <!-- Grid Cards -->
+      <div
+        class="grid grid-cols-2 gap-6 md:gap-12 max-w-md md:max-w-3xl mx-auto"
+      >
+        <!-- Damas -->
+        <div class="text-center space-y-3">
+          <div
+            class="w-full aspect-[3/4] max-w-[280px] mx-auto rounded-3xl overflow-hidden shadow-lg bg-white"
+          >
+            <img
+              src="/images/wedding_dress_damas.png"
+              alt="Damas dress code"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <h3
+            class="font-serif-custom text-sm md:text-xl font-bold uppercase text-[#2D3B2D] pt-2"
+          >
+            DAMAS
+          </h3>
+          <p class="text-[10px] md:text-xs text-[#6E726E] leading-relaxed">
+            Vestido largo de gala en tonos sugeridos
+          </p>
+
+          <!-- Color palette dots -->
+          <div class="flex items-center justify-center gap-2 pt-1">
+            <span
+              class="w-4 md:w-5 h-4 md:h-5 rounded-full bg-[#2D3B2D] shadow-sm"
+              title="Verde Esmeralda"></span>
+            <span
+              class="w-4 md:w-5 h-4 md:h-5 rounded-full bg-[#8A9A86] shadow-sm"
+              title="Verde Oliva"></span>
+            <span
+              class="w-4 md:w-5 h-4 md:h-5 rounded-full bg-[#B5945B] shadow-sm"
+              title="Oro"></span>
+            <span
+              class="w-4 md:w-5 h-4 md:h-5 rounded-full bg-[#E4C3B8] shadow-sm"
+              title="Rosa Empolvado"></span>
+          </div>
+        </div>
+
+        <!-- Caballeros -->
+        <div class="text-center space-y-3">
+          <div
+            class="w-full aspect-[3/4] max-w-[280px] mx-auto rounded-3xl overflow-hidden shadow-lg bg-white"
+          >
+            <img
+              src="/images/wedding_dress_caballeros.png"
+              alt="Caballeros dress code"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <h3
+            class="font-serif-custom text-sm md:text-xl font-bold uppercase text-[#2D3B2D] pt-2"
+          >
+            CABALLEROS
+          </h3>
+          <p class="text-[10px] md:text-xs text-[#6E726E] leading-relaxed">
+            Esmoquin o traje formal oscuro
+          </p>
+
+          <!-- Color palette dots -->
+          <div class="flex items-center justify-center gap-2 pt-1">
+            <span
+              class="w-4 md:w-5 h-4 md:h-5 rounded-full bg-[#1A1A1A] shadow-sm"
+              title="Negro"></span>
+            <span
+              class="w-4 md:w-5 h-4 md:h-5 rounded-full bg-[#2D3B2D] shadow-sm"
+              title="Verde Oscuro"></span>
+            <span
+              class="w-4 md:w-5 h-4 md:h-5 rounded-full bg-[#B5945B] shadow-sm"
+              title="Oro"></span>
+            <span
+              class="w-4 md:w-5 h-4 md:h-5 rounded-full bg-[#D4D4D4] shadow-sm"
+              title="Gris Claro"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <h4
+          class="font-serif-custom text-xs md:text-sm font-bold tracking-[0.2em] text-[#2D3B2D] uppercase"
+        >
+          DRESS CODE & COLOR PALETTE
+        </h4>
+        <p class="text-[11px] md:text-xs text-[#6E726E] mt-1">
+          Código de vestimenta y Paleta de Colores sugerida
+        </p>
+      </div>
+    </div>
+
+    <!-- SECTION 6: RSVP / TARJETA DE RESPUESTA DE BODA -->
+    <div class="text-center relative pt-4">
+      <h2
+        class="font-serif-custom text-xs md:text-sm tracking-[0.3em] uppercase text-[#6E726E]"
+      >
+        R.S.V.P.
+      </h2>
+      <div class="font-script-custom text-6xl md:text-8xl text-[#9E7B3B] my-2">
+        S.V.P.
+      </div>
+      <p
+        class="text-xs md:text-base text-[#6E726E] max-w-md mx-auto leading-relaxed mb-8"
+      >
+        Tu presencia significaría el mundo para nosotros al comenzar este nuevo
+        capítulo juntos.
+      </p>
+
+      <!-- RSVP Form -->
+      <form
+        id="rsvp-form"
+        class="space-y-6 max-w-lg md:max-w-xl mx-auto text-left"
+      >
+        <div
+          class="flex items-center justify-between border-b-2 border-[#B5945B]/40 pb-4 mb-4"
+        >
+          <h3
+            class="font-serif-custom text-lg md:text-2xl font-bold text-[#2D3B2D]"
+          >
+            Tarjeta de Respuesta de Boda
+          </h3>
+          <!-- Leaf Vector -->
+          <svg class="w-6 h-6 text-[#9E7B3B] fill-current" viewBox="0 0 24 24">
+            <path
+              d="M17 8C8 10 5.9 16.5 4.2 20.8c-.2.2-.5.2-.7 0-.2-.2-.2-.5 0-.7C8.2 15.4 15 8.5 21 3c.3-.3.8.2.5.5-1.5 1.5-3 3-4.5 4.5z"
+            ></path>
+          </svg>
+        </div>
+
+        <!-- Full Name -->
+        <div>
+          <label
+            class="block text-xs md:text-sm font-bold text-[#2D3B2D] uppercase tracking-wider mb-2"
+          >
+            Nombre Completo *
+          </label>
+          <input
+            type="text"
+            required
+            placeholder="Nombre completo"
+            class="w-full text-xs md:text-sm px-4 py-3 rounded-xl border border-[#E8E2D7] bg-white/90 focus:outline-none focus:border-[#B5945B] shadow-sm transition-colors"
+          />
+        </div>
+
+        <!-- Attendance option -->
+        <div>
+          <label
+            class="block text-xs md:text-sm font-bold text-[#2D3B2D] uppercase tracking-wider mb-2"
+          >
+            Confirme activamente su asistencia *
+          </label>
+          <div class="grid grid-cols-2 gap-3">
+            <label
+              class="cursor-pointer border border-[#E8E2D7] bg-white/90 rounded-xl p-3 text-center text-xs md:text-sm hover:border-[#B5945B] shadow-sm transition-colors flex items-center justify-center gap-2"
+            >
+              <input
+                type="radio"
+                name="attendance"
+                value="accept"
+                checked
+                class="accent-[#B5945B]"
+              />
+              <span class="font-semibold">Acepto con Placer</span>
+            </label>
+            <label
+              class="cursor-pointer border border-[#E8E2D7] bg-white/90 rounded-xl p-3 text-center text-xs md:text-sm hover:border-[#B5945B] shadow-sm transition-colors flex items-center justify-center gap-2"
+            >
+              <input
+                type="radio"
+                name="attendance"
+                value="decline"
+                class="accent-[#B5945B]"
+              />
+              <span class="font-semibold">Rechazo con pena</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Entree Selection -->
+        <div>
+          <label
+            class="block text-xs md:text-sm font-bold text-[#2D3B2D] uppercase tracking-wider mb-2"
+          >
+            Plato Principal (Entree Selection)
+          </label>
+          <div
+            class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs md:text-sm"
+          >
+            <label
+              class="border border-[#E8E2D7] bg-white/90 rounded-xl p-2.5 flex items-center gap-2 cursor-pointer hover:border-[#B5945B] shadow-sm"
+            >
+              <input type="checkbox" value="Chicken" class="accent-[#B5945B]" />
+              <span>Pollo Gourmet</span>
+            </label>
+            <label
+              class="border border-[#E8E2D7] bg-white/90 rounded-xl p-2.5 flex items-center gap-2 cursor-pointer hover:border-[#B5945B] shadow-sm"
+            >
+              <input type="checkbox" value="Carne" class="accent-[#B5945B]" />
+              <span>Carne de Res</span>
+            </label>
+            <label
+              class="border border-[#E8E2D7] bg-white/90 rounded-xl p-2.5 flex items-center gap-2 cursor-pointer hover:border-[#B5945B] shadow-sm"
+            >
+              <input type="checkbox" value="Marisco" class="accent-[#B5945B]" />
+              <span>Mariscos</span>
+            </label>
+            <label
+              class="border border-[#E8E2D7] bg-white/90 rounded-xl p-2.5 flex items-center gap-2 cursor-pointer hover:border-[#B5945B] shadow-sm"
+            >
+              <input
+                type="checkbox"
+                value="Vegetariano"
+                class="accent-[#B5945B]"
+              />
+              <span>Vegetariano</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Dietary Requirements -->
+        <div>
+          <label
+            class="block text-xs md:text-sm font-bold text-[#2D3B2D] uppercase tracking-wider mb-2"
+          >
+            Requisitos dietéticos o alergias
+          </label>
+          <input
+            type="text"
+            placeholder="Por favor, enumere requisitos o alergias"
+            class="w-full text-xs md:text-sm px-4 py-3 rounded-xl border border-[#E8E2D7] bg-white/90 focus:outline-none focus:border-[#B5945B] shadow-sm"
+          />
+        </div>
+
+        <!-- Extra guest? -->
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label
+              class="block text-xs md:text-sm font-bold text-[#2D3B2D] uppercase tracking-wider mb-2"
+            >
+              ¿Traerá un invitado?
+            </label>
+            <select
+              class="w-full text-xs md:text-sm px-3.5 py-3 rounded-xl border border-[#E8E2D7] bg-white/90 focus:outline-none shadow-sm"
+            >
+              <option value="si">Sí</option>
+              <option value="no">No</option>
+            </select>
+          </div>
+          <div>
+            <label
+              class="block text-xs md:text-sm font-bold text-[#2D3B2D] uppercase tracking-wider mb-2"
+            >
+              Nº de Invitados
+            </label>
+            <input
+              type="number"
+              min="1"
+              max="5"
+              value="1"
+              class="w-full text-xs md:text-sm px-3.5 py-3 rounded-xl border border-[#E8E2D7] bg-white/90 focus:outline-none shadow-sm"
+            />
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label
+            class="block text-xs md:text-sm font-bold text-[#2D3B2D] uppercase tracking-wider mb-2"
+          >
+            Correo Electrónico *
+          </label>
+          <input
+            type="email"
+            required
+            placeholder="Correo electrónico"
+            class="w-full text-xs md:text-sm px-4 py-3 rounded-xl border border-[#E8E2D7] bg-white/90 focus:outline-none focus:border-[#B5945B] shadow-sm"
+          />
+        </div>
+
+        <!-- Vector Rating Icons (Replaces Emojis) -->
+        <div>
+          <label
+            class="block text-xs md:text-sm font-bold text-[#2D3B2D] uppercase tracking-wider mb-3 text-center"
+          >
+            ¿Qué tan emocionado estás por asistir?
+          </label>
+          <div
+            class="flex items-center justify-around px-6 py-3 bg-white/90 rounded-2xl border border-[#E8E2D7] shadow-sm"
+            id="rating-group"
+          >
+            <button
+              type="button"
+              class="rating-btn text-[#9E7B3B] hover:text-[#2D3B2D] hover:scale-125 transition-all p-1"
+              title="Entusiasmado"
+            >
+              <svg
+                class="w-7 h-7 stroke-current fill-none stroke-[1.8]"
+                viewBox="0 0 24 24"
+              >
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M8 15s1.5 2 4 2 4-2 4-2" stroke-linecap="round"></path>
+                <line
+                  x1="9"
+                  y1="9"
+                  x2="9.01"
+                  y2="9"
+                  stroke-width="2.5"
+                  stroke-linecap="round"></line>
+                <line
+                  x1="15"
+                  y1="9"
+                  x2="15.01"
+                  y2="9"
+                  stroke-width="2.5"
+                  stroke-linecap="round"></line>
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              class="rating-btn text-[#9E7B3B] hover:text-[#2D3B2D] hover:scale-125 transition-all p-1"
+              title="Muy Contento"
+            >
+              <svg
+                class="w-7 h-7 stroke-current fill-none stroke-[1.8]"
+                viewBox="0 0 24 24"
+              >
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M8 14s1.5 3 4 3 4-3 4-3" stroke-linecap="round"></path>
+                <circle cx="9" cy="9.5" r="1" fill="currentColor"></circle>
+                <circle cx="15" cy="9.5" r="1" fill="currentColor"></circle>
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              class="rating-btn text-[#9E7B3B] hover:text-[#2D3B2D] hover:scale-125 transition-all p-1"
+              title="Súper Emocionado"
+            >
+              <svg
+                class="w-7 h-7 stroke-current fill-none stroke-[1.8]"
+                viewBox="0 0 24 24"
+              >
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M8 13.5c1.5 2.5 6.5 2.5 8 0" stroke-linecap="round"
+                ></path>
+                <path
+                  d="M7.5 9l2 1.5L7.5 12"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"></path>
+                <path
+                  d="M16.5 9l-2 1.5 2 1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"></path>
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              class="rating-btn text-[#9E7B3B] hover:text-[#2D3B2D] hover:scale-125 transition-all p-1"
+              title="¡No me lo pierdo!"
+            >
+              <svg
+                class="w-7 h-7 stroke-current fill-none stroke-[1.8]"
+                viewBox="0 0 24 24"
+              >
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M7.5 13.5c2 3.5 7 3.5 9 0" stroke-linecap="round"
+                ></path>
+                <path d="M8.5 8.5L10 10" stroke-linecap="round"></path>
+                <path d="M15.5 8.5L14 10" stroke-linecap="round"></path>
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              class="rating-btn text-[#9E7B3B] hover:text-[#2D3B2D] hover:scale-125 transition-all p-1"
+              title="¡Totalmente eufórico!"
+            >
+              <svg
+                class="w-7 h-7 fill-current text-[#9E7B3B]"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                ></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          class="gold-pill-btn w-full py-4 rounded-full text-xs md:text-sm uppercase font-serif-custom font-bold tracking-widest mt-4"
+        >
+          Confirmar Asistencia
+        </button>
+      </form>
+    </div>
+
+    <!-- SECTION 7: THANK YOU FOOTER -->
+    <div class="text-center relative pt-8 pb-4">
+      <div class="font-script-custom text-6xl md:text-8xl text-[#9E7B3B] mb-3">
+        Thank You
+      </div>
+      <p
+        class="text-xs md:text-base text-[#6E726E] max-w-sm mx-auto leading-relaxed"
+      >
+        Con todo nuestro amor y gratitud, esperamos celebrar este conteo juntos.
+      </p>
+
+      <!-- Bottom Botanical Ornament -->
+      <div class="mt-8 flex justify-center">
+        <svg
+          class="w-36 md:w-48 h-10 md:h-14 text-[#2D3B2D]/60"
+          viewBox="0 0 160 40"
+          fill="currentColor"
+        >
+          <path
+            d="M80 20c-15-10-35-12-50-2 10 6 25 4 35-2 15-8 15-8 15-8s0 0 15 8c10 6 25 8 35 2-15-10-35-8-50 2z"
+          ></path>
+          <circle cx="80" cy="20" r="4" fill="#B5945B"></circle>
+          <circle cx="60" cy="14" r="2.5" fill="#8A9A86"></circle>
+          <circle cx="100" cy="14" r="2.5" fill="#8A9A86"></circle>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<div
+  id="rsvp-modal"
+  class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 hidden"
+>
+  <div
+    class="bg-white rounded-3xl p-8 max-w-sm w-full text-center space-y-4 shadow-2xl border border-[#B5945B]/40"
+  >
+    <!-- SVG Envelope Icon -->
+    <svg
+      class="w-12 h-12 text-[#9E7B3B] mx-auto fill-current"
+      viewBox="0 0 24 24"
+    >
+      <path
+        d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"
+      ></path>
+    </svg>
+    <h3 class="font-serif-custom text-2xl font-bold text-[#2D3B2D]">
+      ¡Asistencia Confirmada!
+    </h3>
+    <p class="text-xs text-[#6E726E] leading-relaxed">
+      Muchas gracias por confirmar tu respuesta. Jaime y Clara están muy
+      emocionados de compartir este día tan especial contigo.
+    </p>
+    <button
+      id="close-rsvp-modal"
+      class="gold-pill-btn px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider"
+    >
+      Cerrar
+    </button>
+  </div>
+</div>
+
+<script>
+  // Countdown Timer Logic
+  function initCountdown() {
+    const targetDate = new Date("May 21, 2027 18:30:00").getTime();
+
+    function update() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      if (diff > 0) {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+          (diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+        );
+        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+        const cdDays = document.getElementById("cd-days");
+        const cdHours = document.getElementById("cd-hours");
+        const cdMins = document.getElementById("cd-mins");
+        const cdSecs = document.getElementById("cd-secs");
+
+        if (cdDays) cdDays.textContent = String(days);
+        if (cdHours) cdHours.textContent = String(hours).padStart(2, "0");
+        if (cdMins) cdMins.textContent = String(mins).padStart(2, "0");
+        if (cdSecs) cdSecs.textContent = String(secs).padStart(2, "0");
+      }
+    }
+
+    update();
+    setInterval(update, 1000);
+  }
+
+  // RSVP Form submission handler
+  const form = document.getElementById("rsvp-form");
+  const modal = document.getElementById("rsvp-modal");
+  const closeModalBtn = document.getElementById("close-rsvp-modal");
+
+  if (form && modal && closeModalBtn) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      modal.classList.remove("hidden");
+    });
+
+    closeModalBtn.addEventListener("click", () => {
+      modal.classList.add("hidden");
+    });
+  }
+
+  // Add to Calendar button handler
+  const btnCal = document.getElementById("btn-add-calendar");
+  if (btnCal) {
+    btnCal.addEventListener("click", () => {
+      const googleCalUrl =
+        "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda+de+Jaime+y+Clara&dates=20270521T183000Z/20270522T020000Z&details=Celebración+de+la+Boda+de+Jaime+y+Clara+en+Golden+Oak+Gardens&location=Golden+Oak+Gardens,+Santa+Barbara,+CA";
+      window.open(googleCalUrl, "_blank");
+    });
+  }
+
+  // Rating buttons toggle selection
+  const ratingBtns = document.querySelectorAll(".rating-btn");
+  ratingBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      ratingBtns.forEach((b) =>
+        b.classList.remove("text-[#2D3B2D]", "scale-125"),
+      );
+      btn.classList.add("text-[#2D3B2D]", "scale-125");
+    });
+  });
+
+  initCountdown();
+</script>

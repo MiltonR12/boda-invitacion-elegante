@@ -1,0 +1,155 @@
+---
+// index.astro - Main Entry Page with Persistent Navigation Tabs and Catalog
+import HeaderNav from "../components/HeaderNav.astro";
+import GalleryCatalog from "../components/GalleryCatalog.astro";
+import BotanicalInvitation from "../components/templates/BotanicalInvitation.astro";
+import CinematicScroll from "../components/templates/CinematicScroll.astro";
+import "../styles/global.css";
+---
+
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO Meta Tags -->
+    <title>Catálogo de Invitaciones Digitales de Boda | Jaime y Clara</title>
+    <meta
+      name="description"
+      content="Colección premium de invitaciones de boda digitales interactivas. Plantilla botánica elegante Jaime y Clara y diseños 3D personalizados."
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body
+    class="bg-[#FAF7F2] text-[#2D3B2D] min-h-screen antialiased selection:bg-[#B5945B]/30"
+  >
+    <!-- Top Glassmorphism Navigation Bar -->
+    <HeaderNav />
+
+    <main class="w-full">
+      <!-- Tab 1: Catalog Gallery (Default tab) -->
+      <div id="tab-catalog" class="tab-content block">
+        <GalleryCatalog />
+      </div>
+
+      <!-- Tab 2: Botanical Invitation (User's reference image design) -->
+      <div id="tab-botanical" class="tab-content hidden">
+        <BotanicalInvitation />
+      </div>
+
+      <!-- Tab 3: 3D Cinematic Scroll (Previous animation) -->
+      <div id="tab-cinematic" class="tab-content hidden">
+        <CinematicScroll />
+      </div>
+    </main>
+
+    <!-- Client-side Tab Switcher Logic with URL Hash & LocalStorage Persistence -->
+    <script>
+      function setupTabs() {
+        const tabs = document.querySelectorAll(".nav-tab");
+        const contents = document.querySelectorAll(".tab-content");
+        const catalogSwitchBtns = document.querySelectorAll("[data-switch-to]");
+        const validTabs = ["catalog", "botanical", "cinematic"];
+
+        function switchTab(targetId: string, shouldScroll = true) {
+          if (!validTabs.includes(targetId)) targetId = "catalog";
+
+          // Update active content
+          contents.forEach((content) => {
+            if (content.id === `tab-${targetId}`) {
+              content.classList.remove("hidden");
+              content.classList.add("block");
+            } else {
+              content.classList.add("hidden");
+              content.classList.remove("block");
+            }
+          });
+
+          // Update active tab button styling
+          tabs.forEach((tab) => {
+            const tabTarget = tab.getAttribute("data-target");
+            if (tabTarget === targetId) {
+              tab.classList.add("bg-[#B5945B]", "text-white");
+              tab.classList.remove("text-gray-300", "hover:text-white");
+            } else {
+              tab.classList.remove("bg-[#B5945B]", "text-white");
+              tab.classList.add("text-gray-300", "hover:text-white");
+            }
+          });
+
+          // Save persistence state in URL Hash & LocalStorage
+          try {
+            history.replaceState(null, "", `#${targetId}`);
+            localStorage.setItem("active_wedding_tab", targetId);
+          } catch (e) {
+            // Ignore security restrictions if any
+          }
+
+          // Optional scroll to top on manual click
+          if (shouldScroll) {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        }
+
+        function getInitialTab(): string {
+          // 1. Check URL Hash
+          const hash = window.location.hash.replace("#", "").toLowerCase();
+          if (validTabs.includes(hash)) return hash;
+
+          // 2. Check LocalStorage
+          try {
+            const saved = localStorage.getItem("active_wedding_tab");
+            if (saved && validTabs.includes(saved)) return saved;
+          } catch (e) {}
+
+          // 3. Default fallback
+          return "catalog";
+        }
+
+        // Header tab buttons click
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", () => {
+            const target = tab.getAttribute("data-target");
+            if (target) switchTab(target, true);
+          });
+        });
+
+        // Catalog cards action buttons click
+        catalogSwitchBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = btn.getAttribute("data-switch-to");
+            if (target) switchTab(target, true);
+          });
+        });
+
+        // Listen for browser Back / Forward buttons & Hash changes
+        window.addEventListener("hashchange", () => {
+          const hash = window.location.hash.replace("#", "").toLowerCase();
+          if (validTabs.includes(hash)) {
+            switchTab(hash, false);
+          }
+        });
+
+        // Activate persistent initial tab on page load
+        const initialTab = getInitialTab();
+        switchTab(initialTab, false);
+      }
+
+      // Initialize on DOM ready
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", setupTabs);
+      } else {
+        setupTabs();
+      }
+    </script>
+  </body>
+</html>

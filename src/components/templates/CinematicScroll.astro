@@ -1,0 +1,284 @@
+---
+// CinematicScroll.astro - Interactive 3D Frame Sync Canvas Animation Component
+---
+
+<div class="relative w-full bg-[#faf0ef] text-[#59252c]">
+  <!-- Scroll Container -->
+  <div class="scroll-container h-[600vh] relative" id="scroll-container">
+    <div
+      class="sticky top-0 left-0 w-full h-screen overflow-hidden flex items-center justify-center"
+    >
+      <canvas
+        id="frame-canvas"
+        class="w-full h-full block object-cover filter brightness-[1.05] contrast-[0.95]"
+      ></canvas>
+
+      <!-- Overlay Vignette -->
+      <div
+        class="absolute inset-0 bg-[#fff3f3]/50 backdrop-blur-[1.5px] pointer-events-none z-10"
+      >
+      </div>
+
+      <!-- Autoplay Button -->
+      <button
+        id="autoplay-btn"
+        class="absolute top-20 left-6 z-30 flex items-center gap-2 px-5 py-2.5 bg-white/90 backdrop-blur-md border border-[#a64b56]/40 rounded-full text-[#6b232e] text-xs font-bold uppercase tracking-wider shadow-lg hover:bg-[#7a2d3a] hover:text-white transition-all cursor-pointer"
+      >
+        <svg
+          id="play-icon"
+          class="w-3.5 h-3.5 fill-current"
+          viewBox="0 0 24 24"
+        >
+          <path d="M8 5v14l11-7z"></path>
+        </svg>
+        <span id="autoplay-text">Reproducción Automática</span>
+      </button>
+
+      <!-- Content Floating Text Layer -->
+      <div
+        class="absolute inset-0 z-20 flex items-center justify-center p-6 text-center pointer-events-none"
+      >
+        <!-- Sec 1 -->
+        <div
+          class="text-section transition-all duration-300 opacity-100 transform translate-y-0"
+          id="sec-1"
+        >
+          <div
+            class="text-xs font-bold uppercase tracking-[0.4em] text-[#a64b56] mb-3"
+          >
+            Nuestra Boda
+          </div>
+          <h1
+            class="font-serif-custom text-5xl sm:text-7xl font-bold text-[#6b232e] mb-4 drop-shadow-md"
+          >
+            Sofía & Alejandro
+          </h1>
+          <div
+            class="font-serif-custom text-2xl italic font-semibold text-[#8c3b47]"
+          >
+            24 de Octubre de 2026
+          </div>
+        </div>
+
+        <!-- Sec 2 -->
+        <div
+          class="text-section transition-all duration-300 opacity-0 transform translate-y-8"
+          id="sec-2"
+        >
+          <div
+            class="text-xs font-bold uppercase tracking-[0.4em] text-[#a64b56] mb-3"
+          >
+            Nuestra Historia
+          </div>
+          <p
+            class="text-base sm:text-xl font-medium text-[#4d2127] max-w-xl mx-auto leading-relaxed"
+          >
+            Hace 10 años cruzamos miradas por primera vez. Tras miles de
+            kilómetros, viajes inolvidables y momentos compartidos, hemos
+            decidido dar el paso más importante de nuestras vidas.
+          </p>
+        </div>
+
+        <!-- Sec 3 -->
+        <div
+          class="text-section transition-all duration-300 opacity-0 transform translate-y-8"
+          id="sec-3"
+        >
+          <div
+            class="text-xs font-bold uppercase tracking-[0.4em] text-[#a64b56] mb-3"
+          >
+            El Amor
+          </div>
+          <p
+            class="font-serif-custom text-3xl sm:text-5xl italic font-bold text-[#6b232e] leading-snug"
+          >
+            “Donde el tiempo se detiene y comienza nuestra eternidad.”
+          </p>
+        </div>
+
+        <!-- Sec 4 -->
+        <div
+          class="text-section transition-all duration-300 opacity-0 transform translate-y-8"
+          id="sec-4"
+        >
+          <div
+            class="text-xs font-bold uppercase tracking-[0.4em] text-[#a64b56] mb-3"
+          >
+            La Celebración
+          </div>
+          <h2
+            class="font-serif-custom text-4xl sm:text-6xl font-bold text-[#6b232e] mb-3"
+          >
+            Ceremonia & Fiesta
+          </h2>
+          <p
+            class="text-xs sm:text-base font-semibold text-[#7d343f] tracking-widest leading-relaxed"
+          >
+            17:00 HRS — IGLESIA DE SAN FRANCISCO<br />
+            RECEPCIÓN: QUINTA LAS ROSAS, VALLE SAGRADO
+          </p>
+        </div>
+
+        <!-- Sec 5 -->
+        <div
+          class="text-section transition-all duration-300 opacity-0 transform translate-y-8"
+          id="sec-5"
+        >
+          <div
+            class="text-xs font-bold uppercase tracking-[0.4em] text-[#a64b56] mb-3"
+          >
+            Código de Vestimenta
+          </div>
+          <h2
+            class="font-serif-custom text-4xl sm:text-6xl font-bold text-[#6b232e] mb-3"
+          >
+            Rigurosa Etiqueta
+          </h2>
+          <p
+            class="text-xs sm:text-base font-semibold text-[#7d343f] tracking-widest"
+          >
+            DAMAS: VESTIDO LARGO DE GALA<br />
+            CABALLEROS: ESMOQUIN O TRAJE NEGRO
+          </p>
+        </div>
+
+        <!-- Sec 6 -->
+        <div
+          class="text-section transition-all duration-300 opacity-0 transform translate-y-8 pointer-events-auto"
+          id="sec-6"
+        >
+          <div
+            class="text-xs font-bold uppercase tracking-[0.4em] text-[#a64b56] mb-3"
+          >
+            Confirmación
+          </div>
+          <h2
+            class="font-serif-custom text-4xl sm:text-6xl font-bold text-[#6b232e] mb-4"
+          >
+            ¿Nos Acompañas?
+          </h2>
+          <p class="text-xs sm:text-sm font-semibold text-[#7d343f] mb-6">
+            FAVOR DE CONFIRMAR ASISTENCIA ANTES DEL 1 DE SEPTIEMBRE
+          </p>
+          <a
+            href="#rsvp-form-3d"
+            class="px-8 py-3.5 bg-[#7a2d3a] hover:bg-[#591e27] text-white rounded-full text-xs font-bold uppercase tracking-widest transition-all shadow-xl inline-block"
+          >
+            Confirmar Asistencia
+          </a>
+        </div>
+      </div>
+
+      <!-- Scroll Hint -->
+      <div
+        class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none z-20"
+        id="scroll-hint"
+      >
+        <span
+          class="text-[10px] font-bold tracking-[0.3em] uppercase text-[#8c3b47]"
+          >Desliza hacia abajo</span
+        >
+        <div
+          class="w-[2px] h-8 bg-gradient-to-b from-[#8c3b47] to-transparent animate-pulse"
+        >
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Additional Details Section -->
+  <div class="py-20 px-6 max-w-4xl mx-auto text-center" id="rsvp-form-3d">
+    <h3 class="font-serif-custom text-4xl font-bold text-[#6b232e] mb-3">
+      Confirmación de Asistencia
+    </h3>
+    <p class="text-xs text-[#8c3b47] uppercase tracking-widest mb-8">
+      Sofía & Alejandro
+    </p>
+
+    <div
+      class="bg-white/80 backdrop-blur-md rounded-3xl p-8 border border-[#e0b5b5] shadow-xl max-w-lg mx-auto space-y-4"
+    >
+      <input
+        type="text"
+        placeholder="Nombre completo"
+        class="w-full px-4 py-3 rounded-xl border border-[#e0b5b5] text-xs focus:outline-none focus:border-[#7a2d3a]"
+      />
+      <input
+        type="email"
+        placeholder="Correo electrónico"
+        class="w-full px-4 py-3 rounded-xl border border-[#e0b5b5] text-xs focus:outline-none focus:border-[#7a2d3a]"
+      />
+      <button
+        class="w-full py-3 bg-[#7a2d3a] hover:bg-[#591e27] text-white rounded-full text-xs font-bold uppercase tracking-widest shadow-md transition-all"
+      >
+        Enviar Confirmación
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // 3D Canvas Scroll Controller
+  const frameCount = 120;
+  const canvas = document.getElementById("frame-canvas") as HTMLCanvasElement;
+  const ctx = canvas ? canvas.getContext("2d") : null;
+
+  if (canvas && ctx) {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    // Background gradient for canvas fallback
+    ctx.fillStyle = "#faf0ef";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.font = "30px Cormorant Garamond";
+    ctx.fillStyle = "#6b232e";
+    ctx.textAlign = "center";
+    ctx.fillText("Sofía & Alejandro", canvas.width / 2, canvas.height / 2);
+  }
+
+  // Handle section animations on scroll
+  const sec1 = document.getElementById("sec-1");
+  const sec2 = document.getElementById("sec-2");
+  const sec3 = document.getElementById("sec-3");
+  const sec4 = document.getElementById("sec-4");
+  const sec5 = document.getElementById("sec-5");
+  const sec6 = document.getElementById("sec-6");
+  const scrollContainer = document.getElementById("scroll-container");
+
+  function animateSection(
+    el: HTMLElement | null,
+    progress: number,
+    startIn: number,
+    endIn: number,
+    startOut: number,
+    endOut: number,
+  ) {
+    if (!el) return;
+    if (progress >= startIn && progress <= endOut) {
+      let opacity = 1;
+      if (progress < endIn) opacity = (progress - startIn) / (endIn - startIn);
+      else if (progress > startOut)
+        opacity = 1 - (progress - startOut) / (endOut - startOut);
+      el.style.opacity = String(opacity);
+      el.style.transform = `translateY(${(1 - opacity) * 20}px)`;
+    } else {
+      el.style.opacity = "0";
+    }
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!scrollContainer) return;
+    const rect = scrollContainer.getBoundingClientRect();
+    const total = scrollContainer.clientHeight - window.innerHeight;
+    const current = Math.max(0, -rect.top);
+    const progress = Math.min(1, Math.max(0, current / total));
+
+    animateSection(sec1, progress, 0.0, 0.0, 0.12, 0.16);
+    animateSection(sec2, progress, 0.18, 0.22, 0.3, 0.34);
+    animateSection(sec3, progress, 0.36, 0.4, 0.47, 0.51);
+    animateSection(sec4, progress, 0.53, 0.57, 0.64, 0.68);
+    animateSection(sec5, progress, 0.7, 0.74, 0.81, 0.85);
+    animateSection(sec6, progress, 0.87, 0.91, 0.97, 1.0);
+  });
+</script>

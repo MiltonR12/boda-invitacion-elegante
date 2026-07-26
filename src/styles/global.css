@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-script: 'Great Vibes', 'Alex Brush', cursive;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+
+  --color-wedding-bg: #FAF7F2;
+  --color-wedding-dark: #2D3B2D;
+  --color-wedding-gold: #B5945B;
+  --color-wedding-gold-dark: #9E7B3B;
+  --color-wedding-gold-light: #D5B880;
+  --color-wedding-sage: #8A9A86;
+  --color-wedding-muted: #6E726E;
+  --color-wedding-border: #E8E2D7;
+}
+
+/* Custom base aesthetics */
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #FAF7F2;
+  color: #2D3B2D;
+  overflow-x: hidden;
+}
+
+.font-serif-custom {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.font-script-custom {
+  font-family: 'Great Vibes', 'Alex Brush', cursive;
+}
+
+/* Texture overlay for realistic paper feel */
+.bg-paper-texture {
+  background-color: #FAF7F2;
+  background-image: radial-gradient(#E8DFD1 0.75px, transparent 0.75px);
+  background-size: 24px 24px;
+}
+
+/* Photo gradient masks matching user reference image */
+.photo-mask-hero {
+  mask-image: linear-gradient(to bottom, transparent 0%, black 25%, black 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 25%, black 90%, transparent 100%);
+}
+
+.photo-mask-transition {
+  mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+}
+
+.photo-mask-venue {
+  mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+}
+
+/* Custom Arch shape */
+.clip-arch-bottom {
+  border-radius: 999px 999px 999px 999px;
+}
+
+/* Gold pill buttons */
+.gold-pill-btn {
+  background: linear-gradient(135deg, #B5945B 0%, #8E7039 100%);
+  color: #FFFFFF;
+  font-family: 'Cormorant Garamond', serif;
+  letter-spacing: 0.1em;
+  box-shadow: 0 4px 12px rgba(181, 148, 91, 0.25);
+  transition: all 0.3s ease;
+}
+
+.gold-pill-btn:hover {
+  background: linear-gradient(135deg, #C7A56C 0%, #9E8047 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(181, 148, 91, 0.38);
+}
+
+.gold-pill-btn:active {
+  transform: translateY(0);
+}

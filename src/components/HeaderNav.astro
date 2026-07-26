@@ -1,0 +1,49 @@
+---
+// HeaderNav.astro - Navigation bar for switching between templates and catalog
+---
+
+<header class="fixed top-3 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-xl">
+  <div class="bg-[#2D3B2D]/90 backdrop-blur-md border border-[#B5945B]/40 rounded-full px-3 py-2 shadow-2xl flex items-center justify-between">
+    <div class="flex items-center gap-2 pl-2 text-[#B5945B]">
+      <!-- Ring SVG -->
+      <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+        <path d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/>
+        <circle cx="12" cy="7" r="2.5"/>
+      </svg>
+      <span class="font-serif-custom text-white text-xs sm:text-sm font-semibold tracking-wider uppercase hidden xs:inline">Invitaciones Boda</span>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex items-center gap-1 bg-[#1E281E]/60 p-1 rounded-full border border-white/10" id="template-nav">
+      <button 
+        data-target="catalog"
+        class="nav-tab active px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-300 flex items-center gap-1.5 text-white bg-[#B5945B]"
+      >
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+          <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/>
+        </svg>
+        <span>Catálogo</span>
+      </button>
+
+      <button 
+        data-target="botanical"
+        class="nav-tab px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-300 flex items-center gap-1.5 text-gray-300 hover:text-white"
+      >
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+          <path d="M12 2L9.5 8.5 2 9.5l5.5 5L6 22l6-3.5 6 3.5-1.5-7.5 5.5-5-7.5-1z"/>
+        </svg>
+        <span>Jaime y Clara</span>
+      </button>
+
+      <button 
+        data-target="cinematic"
+        class="nav-tab px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-300 flex items-center gap-1.5 text-gray-300 hover:text-white"
+      >
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+          <path d="M21 16.5C21 16.88 20.79 17.21 20.47 17.38L12.57 21.82C12.4 21.92 12.2 21.97 12 21.97C11.8 21.97 11.6 21.92 11.43 21.82L3.53 17.38C3.21 17.21 3 16.88 3 16.5V7.5C3 7.12 3.21 6.79 3.53 6.62L11.43 2.18C11.6 2.08 11.8 2.03 12 2.03C12.2 2.03 12.4 2.08 12.57 2.18L20.47 6.62C20.79 6.79 21 7.12 21 7.5V16.5Z"/>
+        </svg>
+        <span>3D Scroll</span>
+      </button>
+    </nav>
+  </div>
+</header>
